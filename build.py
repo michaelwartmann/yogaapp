@@ -14,7 +14,8 @@ def b64(name):
 FONTS = "".join(
     f'@font-face{{font-family:"{fam}";font-style:normal;font-weight:{w};font-display:swap;'
     f'src:url(data:font/woff2;base64,{b64("fonts/" + file)}) format("woff2")}}'
-    for fam, file, w in [("Quicksand", "quicksand.woff2", "300 700"), ("Nunito", "nunito.woff2", "200 1000")])
+    for fam, file, w in [("DM Sans", "dm-sans-regular.woff2", "400"), ("DM Sans", "dm-sans-bold.woff2", "700"),
+                         ("Fraunces", "fraunces-regular.woff2", "400")])
 
 def build_fragment():
     page = (SRC / "player.template.html").read_text(encoding="utf-8").replace("/*FONTS*/", FONTS)
@@ -31,7 +32,7 @@ HEAD = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f1eef4">
+<meta name="theme-color" content="#f3eff3">
 <title>Mat Cat Yoga</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">

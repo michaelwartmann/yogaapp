@@ -19,8 +19,8 @@
   --hard: #c0663f;
   --cat-shadow: #ddd6e6;
   --strap: #8a7cc8;
-  --font-display: "Quicksand", "Nunito", system-ui, sans-serif;
-  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -42,7 +42,7 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 18px 28px;
 }
-:root:lang(zh-Hans) { --font-body: "Nunito", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; --font-display: "Quicksand", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
+:root:lang(zh-Hans) { --font-body: "DM Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; --font-display: "Fraunces", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
 p { margin: 0; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -287,6 +287,38 @@ button.chip:hover { box-shadow: inset 0 0 0 1.5px var(--muted); }
 .langbar .seg button { padding: 4px 12px; font-size: .82rem; letter-spacing: .04em; }
 body.is-live .langbar { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .stage .ring { transform: scale(.93) !important; } }
+
+/* ---- Sunflower World look (same family as Aufguss Studio and Standby): Fraunces titles, DM Sans text,
+   12px controls instead of pills, cards with a fine edge, labels in sentence case. Dusk lavender stays Mat Cat's own colour. ---- */
+:root { --bg: #f3eff3; --surface: #fcfafc; --ink: #2a2535; --muted: #6b6379; --line: #ddd5e3; --accent: #b9612a; --accent-ink: #ffffff;
+  --ring: #e7dff0; --ring-edge: #d5c9e6; --selected: #e6deef; --on-selected: #2a2535; --good: #3f7f5e; --hard: #b0532f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --selected: #3a3350; --on-selected: #ece7f3; --muted: #ada5bb; } }
+:root[data-theme="dark"] { --selected: #3a3350; --on-selected: #ece7f3; --muted: #ada5bb; }
+body { font-size: 16px; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .sa, .dcard .s, .pcard .s, .codecard .phrase, .summary h2 { font-weight: 400; letter-spacing: 0; }
+.label { text-transform: none; letter-spacing: 0; font-size: .95rem; color: var(--ink); font-weight: 700; }
+.next .t .label { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.btn { border-radius: 12px; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; background: var(--surface); }
+.btn.quiet { background: transparent; }
+.btn.big { min-height: 52px; padding: 0 26px; font-size: 1.05rem; }
+.topbar .btn { min-height: 34px; padding: 0 12px; border-radius: 10px; }
+.controls .btn { min-height: 48px; padding-block: 0; }
+.seg button { border-radius: 12px; min-height: 42px; padding: 0 15px; font-weight: 700; background: var(--surface); }
+.seg button[aria-pressed="true"] { background: var(--selected); border-color: var(--on-selected); color: var(--on-selected); }
+.langbar .seg { gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.langbar .seg button { border: 0; border-radius: 0; min-height: 40px; min-width: 44px; padding: 0 10px; color: var(--muted); letter-spacing: 0; }
+.langbar .seg button[aria-pressed="true"] { color: var(--on-selected); }
+.card, .pcard, .codecard, .gtcard, .dcard { border: 1px solid var(--line); }
+.card, .pcard { border-radius: 18px; } .codecard, .gtcard { border-radius: 24px; }
+.chip { border-radius: 14px; border: 1px solid var(--line); }
+.chip.flowy { border-style: dashed; }
+.codein input, .fb textarea { border-radius: 12px; border-color: color-mix(in srgb, var(--muted) 60%, var(--line)); min-height: 48px; }
+.marks button, .mine button { border-radius: 10px; min-height: 36px; font-weight: 700; }
+.animals button { border-radius: 18px; }
+.hero h1 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.08; }
+.hero .halo::before { background: var(--selected); }
+.startbar { background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.sheet { border-radius: 24px 24px 0 0; }
 </style>
 
 <div class="langbar"><div class="seg" id="langSeg" role="group" aria-label="Language · Sprache · 语言"><button type="button" data-v="en" lang="en">EN</button><button type="button" data-v="de" lang="de">DE</button><button type="button" data-v="zh" lang="zh-Hans">中文</button></div></div>

@@ -17,7 +17,7 @@ The app speaks English, German and Simplified Chinese (EN/DE/中文 switch at th
 ## Run it
 
 Open `index.html` in a browser. Everything (drawings, poses, composer, player) is inside that one file;
-fonts included (Quicksand and Nunito, SIL OFL, in `media/fonts/`). No outside requests.
+fonts included (Fraunces and DM Sans, SIL OFL, in `media/fonts/`; the same look as the other Sunflower World apps). No outside requests.
 
 ## Use it offline on a phone
 
